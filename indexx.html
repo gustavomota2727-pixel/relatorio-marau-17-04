@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Saída da Unidade - Marau</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {font-family: Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:20px}
+    .container {max-width:1000px; margin:auto}
+    h1 {text-align:center; margin-bottom:30px}
+    .card {background:#1e293b; padding:20px; border-radius:12px; margin-bottom:20px; box-shadow:0 4px 10px rgba(0,0,0,.3)}
+    .grid {display:grid; grid-template-columns:1fr 1fr; gap:20px}
+    .kpi {font-size:28px; font-weight:bold}
+    .label {opacity:.7}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Relatório Estratégico - Unidade Marau/RS</h1>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Investimento</div>
+        <div class="kpi">R$ 1.042</div>
+      </div>
+      <div class="card">
+        <div class="label">Leads gerados</div>
+        <div class="kpi">157</div>
+      </div>
+      <div class="card">
+        <div class="label">Custo por lead (CPA)</div>
+        <div class="kpi">R$ 6,64</div>
+      </div>
+      <div class="card">
+        <div class="label">Cliques</div>
+        <div class="kpi">538</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Contexto</h2>
+      <ul>
+        <li>Cidade pequena (Marau/RS)</li>
+        <li>Histórico de CPA: R$10–12</li>
+        <li>Melhor resultado alcançado em Março (R$6,64)</li>
+        <li>Orçamento: R$1.500 (R$1000 orto / R$500 clínico)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Motivo da Saída</h2>
+      <canvas id="motivoChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Diagnóstico Real</h2>
+      <ul>
+        <li>Performance de tráfego eficiente (queda significativa no CPA)</li>
+        <li>Decisão estratégica do franqueado (teste com nova agência)</li>
+        <li>Influência externa: outras unidades do mesmo dono migraram</li>
+        <li>Falta de acompanhamento de métricas internas (fechamento/agendamento)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>O que eu faria diferente</h2>
+      <canvas id="acaoChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Ajustes Estratégicos</h2>
+      <ul>
+        <li>Integração com time comercial (tracking de fechamento)</li>
+        <li>Otimização baseada em receita e não só leads</li>
+        <li>Reuniões estratégicas com foco em ROI</li>
+        <li>Validação contínua de qualidade dos leads</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    new Chart(document.getElementById('motivoChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Decisão do franqueado', 'Teste nova agência', 'Influência outras unidades', 'Performance'],
+        datasets: [{
+          data: [40, 30, 20, 10],
+          backgroundColor: ['#ef4444','#f59e0b','#3b82f6','#10b981']
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('acaoChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Integração comercial', 'Foco em ROI', 'Reunião estratégica', 'Qualidade lead'],
+        datasets: [{
+          label: 'Impacto',
+          data: [95, 90, 85, 88],
+          backgroundColor: '#22c55e'
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
